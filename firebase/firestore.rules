@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// STARTER RULES. Review and extend with rules unit tests before production.
+// Starter rules. Default deny. Every change requires a rules test (firebase/test).
+// Fan-out collections (deviceViewers, recipientUids on sosEvents, groups members) are maintained ONLY by Cloud Functions.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -10,15 +11,33 @@ service cloud.firestore {
       return signedIn() &&
         exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
     }
+    function isDeviceOwner(deviceId) {
+      return signedIn() &&
+        get(/databases/$(database)/documents/devices/$(deviceId)).data.ownerUid == request.auth.uid;
+    }
+    // deviceViewers/{deviceId}.uids is maintained by Cloud Functions (owner + group members the owner shares with)
+    function isDeviceViewer(deviceId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/deviceViewers/$(deviceId)) &&
+        request.auth.uid in get(/databases/$(database)/documents/deviceViewers/$(deviceId)).data.uids;
+    }
 
     match /users/{uid} {
       allow read, write: if isSelf(uid);
     }
 
     match /devices/{deviceId} {
-      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow read: if signedIn() && (resource.data.ownerUid == request.auth.uid || isDeviceViewer(deviceId));
       allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
-      allow update, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      // ownerUid is immutable
+      allow update: if signedIn() && resource.data.ownerUid == request.auth.uid
+                    && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Written by Cloud Functions only.
+    match /deviceViewers/{deviceId} {
+      allow read, write: if false;
     }
 
     match /groups/{groupId} {
@@ -40,19 +59,30 @@ service cloud.firestore {
 
     match /sosEvents/{eventId} {
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
-      allow read: if signedIn() && resource.data.uid == request.auth.uid;
-      allow update: if signedIn() && resource.data.uid == request.auth.uid;
+      // recipientUids is written by onSosCreated; recipients can read.
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid
+                    || request.auth.uid in resource.data.get('recipientUids', []));
+      // Sender may update only message/endedAt/lastLocation/batteryPct, never uid or recipientUids.
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.get('recipientUids', []) == resource.data.get('recipientUids', []);
 
       match /recipients/{uid} {
-        allow read: if isSelf(uid);
-        allow update: if isSelf(uid); // acknowledgements
+        allow read: if isSelf(uid) || (signedIn() &&
+          get(/databases/$(database)/documents/sosEvents/$(eventId)).data.uid == request.auth.uid);
+        // Recipients may only write their acknowledgement fields.
+        allow update: if isSelf(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['acknowledgedAt', 'response']);
       }
     }
 
     match /commands/{commandId} {
-      // Created by the owner; permission to target is re-checked in the function.
-      allow create: if signedIn() && request.resource.data.issuedByUid == request.auth.uid;
-      allow read: if signedIn() && resource.data.issuedByUid == request.auth.uid;
+      // Target permission is re-checked in onCommandCreated; clients can only create PENDING commands.
+      allow create: if signedIn() && request.resource.data.issuedByUid == request.auth.uid
+                    && request.resource.data.status == 'PENDING';
+      allow read: if signedIn() && (resource.data.issuedByUid == request.auth.uid
+                    || isDeviceOwner(resource.data.targetDeviceId));
+      // Target device reports progress through a callable function, not direct writes.
       allow update, delete: if false;
     }
 
@@ -63,10 +93,8 @@ service cloud.firestore {
     }
 
     match /locationHistory/{deviceId}/points/{pointId} {
-      allow create: if signedIn() &&
-        get(/databases/$(database)/documents/devices/$(deviceId)).data.ownerUid == request.auth.uid;
-      allow read: if signedIn() &&
-        get(/databases/$(database)/documents/devices/$(deviceId)).data.ownerUid == request.auth.uid;
+      allow create: if isDeviceOwner(deviceId);
+      allow read: if isDeviceOwner(deviceId) || isDeviceViewer(deviceId);
     }
   }
 }

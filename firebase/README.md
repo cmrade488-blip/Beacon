@@ -21,3 +21,11 @@ firebase deploy --only firestore:rules,database,firestore:indexes
 firebase emulators:start
 ```
 Rules tests are required for every change (see CONTRIBUTING.md).
+
+## Rules tests
+```
+cd firebase/test
+npm install
+npm test        # runs the Firestore emulator and Jest
+```
+> These tests were written with the rules but not executed in the authoring environment. Run them first and fix any failures before relying on the rules. Realtime Database rules also need a test file (task T1.6).

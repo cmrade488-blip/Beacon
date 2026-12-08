@@ -39,4 +39,14 @@ See [docs/03-architecture.md](../docs/03-architecture.md) and [docs/06-android-i
 ./gradlew lintDebug
 ```
 
-> The Gradle project files are generated in Phase 0. Create a new "Empty Activity (Compose)" project here with minSdk 26, or ask to have the scaffold generated.
+## Gradle wrapper
+The wrapper jar is not committed by the scaffold. Generate it once with a local Gradle install (or let Android Studio do it):
+```
+cd android && gradle wrapper --gradle-version 8.10.2
+```
+Commit `gradlew`, `gradlew.bat` and `gradle/wrapper/`. CI starts running automatically once `android/gradlew` exists.
+
+## Notes
+- `libs.versions.toml` versions are a starting point; bump to latest stable.
+- `google-services.json` is optional until Phase 1; the Firebase plugin is applied only when the file exists.
+- Change `applicationId` / `namespace` from `com.example.beacon` before the first release (and rename the source folder to match).

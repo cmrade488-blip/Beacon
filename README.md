@@ -38,7 +38,7 @@ beacon/
 4. Deploy functions: see [functions/README.md](functions/README.md).
 
 ## Project status
-Planning complete. Implementation follows the [roadmap](docs/10-roadmap.md). Current phase: **0. Setup**.
+Planning complete. Android scaffold and task backlog ready. Implementation follows the [roadmap](docs/10-roadmap.md) and [task backlog](docs/tasks/README.md). Current phase: **0. Setup**.
 
 ## Privacy and safety
 Beacon must never be used for covert tracking. See [docs/08-privacy-and-compliance.md](docs/08-privacy-and-compliance.md) and [SECURITY.md](SECURITY.md).

@@ -42,3 +42,4 @@ database-debug.log
 # Misc
 *.log
 *.tmp
+firebase/.firebaserc

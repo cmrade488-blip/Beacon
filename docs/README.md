@@ -14,6 +14,10 @@
 | 10 | [Roadmap](10-roadmap.md) | Phases and milestones |
 | 11 | [Risks and costs](11-risks-and-costs.md) | Risk register, cost levers |
 | 12 | [Glossary](12-glossary.md) | Terms |
+| 13 | [Contracts](13-contracts.md) | FCM payloads, callable functions, RTDB shapes, lifecycles |
+| 14 | [Screens](14-screens.md) | Screen-by-screen specs |
+| 00 | [Setup checklist](00-setup-checklist.md) | Human tasks and placeholders |
+| - | [Task backlog](tasks/README.md) | Agent-sized tasks per phase |
 
 Also see:
 - [Architecture Decision Records](adr/)

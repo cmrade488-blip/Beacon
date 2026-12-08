@@ -1,0 +1,11 @@
+# Phase 0: Setup
+
+Docs: [00-setup-checklist](../00-setup-checklist.md), [03-architecture](../03-architecture.md)
+
+- [ ] **T0.1 Gradle wrapper and first build.** Generate wrapper (`gradle wrapper --gradle-version 8.10.2`), commit it, bump `libs.versions.toml` to latest stable, build. Files: `android/gradle/wrapper/*`, `android/gradlew*`, `android/gradle/libs.versions.toml`. **Done when:** `./gradlew assembleDebug testDebugUnitTest lintDebug` passes and CI turns green.
+- [ ] **T0.2 Application ID rename.** Replace `com.example.beacon` with the owner's chosen ID in Gradle, manifest namespace and source folders. **Done when:** build passes and no `com.example` remains (`grep -r com.example android`).
+- [ ] **T0.3 Static analysis.** Add ktlint and detekt with config files; wire into CI. **Done when:** `./gradlew ktlintCheck detekt` runs in CI and fails on a deliberate violation.
+- [ ] **T0.4 Firebase wiring.** Using human-provided `google-services.json` (not committed), verify Firebase initializes in debug. **Done when:** app launches and a Crashlytics test event or Firebase init log appears.
+- [ ] **T0.5 Functions project.** Initialise `functions/` (TypeScript, Node 20, ESLint, Prettier, Jest), region set, empty `index.ts`. **Done when:** `npm run build` and `npm test` pass in CI.
+- [ ] **T0.6 Rules tests green.** Run `firebase/test` and fix rules or tests until passing. **Done when:** `npm test` in `firebase/test` passes and runs in CI via emulators.
+- [ ] **T0.7 Navigation shell and theme.** Compose `NavHost` with placeholder routes for S3, S7, S8, S11 and bottom bar. **Done when:** app navigates between placeholders; Compose UI test covers it.

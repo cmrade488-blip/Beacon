@@ -6,6 +6,13 @@ Instructions for AI coding agents (and humans) working in this repository. Read 
 **Beacon** is an Android app for consent-based real-time location sharing, SOS alerts and lost-device recovery.
 Full documentation: [docs/README.md](docs/README.md). Decisions: [docs/adr/](docs/adr/).
 
+## Where to start (building)
+1. Human prerequisites: [docs/00-setup-checklist.md](docs/00-setup-checklist.md).
+2. Pick the next unchecked task in [docs/tasks/](docs/tasks/README.md). One task per branch/PR; meet its **Done when** check.
+3. Message and API formats: [docs/13-contracts.md](docs/13-contracts.md). Screen behavior: [docs/14-screens.md](docs/14-screens.md).
+4. The Android Gradle scaffold exists in `android/`; the Gradle wrapper must be generated first (task T0.1).
+5. Fan-out data (`deviceViewers`, `/access`, `recipientUids`) is written only by Cloud Functions, never by clients.
+
 ## Stack
 - **App:** Kotlin, Jetpack Compose, MVVM + Clean Architecture, Hilt, Room, WorkManager, Coroutines/Flow
 - **Map:** Google Maps SDK + Maps Compose (`MapType.HYBRID` default)
@@ -85,7 +92,7 @@ firebase emulators:start
 `google-services.json`, `local.properties`, keystores, `keystore.properties`, service-account files, `.env`. See `.gitignore`. If a secret is exposed, rotate it immediately.
 
 ## Current status and priorities
-Phase 0 (setup). Build order follows `docs/10-roadmap.md`: accounts and devices, tracking core, live map, groups and pairing, SOS, lost-device actions, resilience, extras, release.
+Phase 0 (setup, see `docs/tasks/phase-0.md`). Build order follows `docs/10-roadmap.md`: accounts and devices, tracking core, live map, groups and pairing, SOS, lost-device actions, resilience, extras, release.
 Do the riskiest part early: the foreground location service and satellite map.
 
 ## When unsure
