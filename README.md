@@ -1,8 +1,8 @@
-# SafeTrack
+# Beacon
 
 Real-time location sharing, SOS alerts and lost-device recovery for Android, built around **consent**: everyone who is tracked opts in and always sees a notification while sharing is on.
 
-> "SafeTrack" is a working name.
+> "Beacon" is the project name. Use a distinctive store listing title, e.g. "Beacon: Family Safety & SOS".
 
 ## Features
 - Live satellite map of paired devices with trails and presence
@@ -21,7 +21,7 @@ Real-time location sharing, SOS alerts and lost-device recovery for Android, bui
 
 ## Repository layout
 ```
-safetrack/
+beacon/
 ├── android/      Android app (Kotlin, Compose)
 ├── functions/    Firebase Cloud Functions (TypeScript)
 ├── firebase/     Security rules, indexes, firebase.json
@@ -41,7 +41,7 @@ safetrack/
 Planning complete. Implementation follows the [roadmap](docs/10-roadmap.md). Current phase: **0. Setup**.
 
 ## Privacy and safety
-SafeTrack must never be used for covert tracking. See [docs/08-privacy-and-compliance.md](docs/08-privacy-and-compliance.md) and [SECURITY.md](SECURITY.md).
+Beacon must never be used for covert tracking. See [docs/08-privacy-and-compliance.md](docs/08-privacy-and-compliance.md) and [SECURITY.md](SECURITY.md).
 
 ## Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

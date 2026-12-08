@@ -1,6 +1,6 @@
 # Android app
 
-Kotlin + Jetpack Compose. Package: `com.example.safetrack` (change before first release).
+Kotlin + Jetpack Compose. Package: `com.example.beacon` (change before first release).
 
 ## Prerequisites
 - Android Studio (latest stable), JDK 17
@@ -19,7 +19,7 @@ Kotlin + Jetpack Compose. Package: `com.example.safetrack` (change before first 
 
 ## Structure
 ```
-app/src/main/java/com/example/safetrack/
+app/src/main/java/com/example/beacon/
   di/  core/{location,network,sms,security}/
   data/{local,remote,repository}/
   domain/{model,usecase}/

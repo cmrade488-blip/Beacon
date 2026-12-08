@@ -1,4 +1,4 @@
-# SafeTrack Documentation
+# Beacon Documentation
 
 | # | Document | Contents |
 |---|---|---|

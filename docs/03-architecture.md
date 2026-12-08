@@ -23,7 +23,7 @@ Dependency direction: `ui -> domain -> data`. The backend is hidden behind repos
 
 ## Android source layout
 ```
-android/app/src/main/java/com/example/safetrack/
+android/app/src/main/java/com/example/beacon/
   di/  core/{location,network,sms,security}/
   data/{local,remote,repository}/
   domain/{model,usecase}/

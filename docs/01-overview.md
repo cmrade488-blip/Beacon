@@ -1,7 +1,7 @@
 # 01. Overview
 
 ## Purpose
-SafeTrack lets a person and their trusted contacts see each other's devices on a real-time satellite map, send an SOS with one tap, and recover a lost device through remote actions.
+Beacon lets a person and their trusted contacts see each other's devices on a real-time satellite map, send an SOS with one tap, and recover a lost device through remote actions.
 
 ## Goals
 - Live position of every paired device within ~5 seconds of a change
