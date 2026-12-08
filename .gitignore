@@ -1,0 +1,44 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Android / Gradle
+*.apk
+*.aab
+*.ap_
+*.dex
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Secrets - NEVER COMMIT
+google-services.json
+GoogleService-Info.plist
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+service-account*.json
+.env
+.env.*
+!.env.example
+
+# Node / Functions
+node_modules/
+functions/lib/
+npm-debug.log*
+.firebase/
+firebase-debug.log*
+ui-debug.log
+firestore-debug.log
+database-debug.log
+
+# Misc
+*.log
+*.tmp

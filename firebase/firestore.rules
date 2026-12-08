@@ -1,0 +1,72 @@
+rules_version = '2';
+
+// STARTER RULES. Review and extend with rules unit tests before production.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function isMember(groupId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
+    }
+
+    match /users/{uid} {
+      allow read, write: if isSelf(uid);
+    }
+
+    match /devices/{deviceId} {
+      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /groups/{groupId} {
+      allow read: if isMember(groupId);
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      match /members/{uid} {
+        allow read: if isMember(groupId);
+        // Joining and role changes go through Cloud Functions (acceptInvite).
+        allow write: if false;
+      }
+    }
+
+    // Invites are created and consumed only through callable functions.
+    match /invites/{code} {
+      allow read, write: if false;
+    }
+
+    match /sosEvents/{eventId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid;
+
+      match /recipients/{uid} {
+        allow read: if isSelf(uid);
+        allow update: if isSelf(uid); // acknowledgements
+      }
+    }
+
+    match /commands/{commandId} {
+      // Created by the owner; permission to target is re-checked in the function.
+      allow create: if signedIn() && request.resource.data.issuedByUid == request.auth.uid;
+      allow read: if signedIn() && resource.data.issuedByUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /geofences/{id} {
+      allow read: if signedIn() && isMember(resource.data.groupId);
+      allow create: if signedIn() && isMember(request.resource.data.groupId);
+      allow update, delete: if signedIn() && isMember(resource.data.groupId);
+    }
+
+    match /locationHistory/{deviceId}/points/{pointId} {
+      allow create: if signedIn() &&
+        get(/databases/$(database)/documents/devices/$(deviceId)).data.ownerUid == request.auth.uid;
+      allow read: if signedIn() &&
+        get(/databases/$(database)/documents/devices/$(deviceId)).data.ownerUid == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "live": {
+      "$deviceId": {
+        ".write": "root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid",
+        ".read": "auth != null && (root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid || root.child('access').child($deviceId).child(auth.uid).val() === true)"
+      }
+    },
+    "presence": {
+      "$deviceId": {
+        ".write": "root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid",
+        ".read": "auth != null && (root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid || root.child('access').child($deviceId).child(auth.uid).val() === true)"
+      }
+    },
+    "access": {
+      ".read": false,
+      ".write": false
+    },
+    "devices": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
