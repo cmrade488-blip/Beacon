@@ -44,7 +44,7 @@ Planning complete. Implementation follows the [roadmap](docs/10-roadmap.md). Cur
 Beacon must never be used for covert tracking. See [docs/08-privacy-and-compliance.md](docs/08-privacy-and-compliance.md) and [SECURITY.md](SECURITY.md).
 
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). AI agents: read [AGENTS.md](AGENTS.md) first.
 
 ## License
 MIT. See [LICENSE](LICENSE).
