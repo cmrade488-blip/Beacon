@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">Beacon</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_map">Map</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_groups">Groups</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Screen placeholders (T0.7) -->
+    <string name="screen_map_title">Map</string>
+    <string name="screen_map_placeholder">Live satellite map will appear here (Phase 3).</string>
+    <string name="screen_devices_title">Devices</string>
+    <string name="screen_devices_placeholder">Your devices will be listed here (Phase 1).</string>
+    <string name="screen_groups_title">Groups</string>
+    <string name="screen_groups_placeholder">Trusted groups and invites will appear here (Phase 4).</string>
+    <string name="screen_settings_title">Settings</string>
+    <string name="screen_settings_placeholder">Sharing, notifications and privacy controls (later phases).</string>
+
+    <string name="sos_button_cd">SOS alert</string>
 </resources>
