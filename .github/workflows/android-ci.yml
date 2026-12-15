@@ -19,6 +19,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      - name: Static analysis
+        run: ./gradlew ktlintCheck detekt
       - name: Lint and unit tests
         run: ./gradlew lintDebug testDebugUnitTest
       - name: Assemble debug
@@ -35,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci
+      # Use npm install until package-lock.json is committed (after first local npm install)
+      - run: npm install
+      - run: npm run build
       - run: npm run lint --if-present
       - run: npm test --if-present
