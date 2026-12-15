@@ -19,11 +19,11 @@ val localProps = Properties().apply {
 }
 
 android {
-    namespace = "com.example.beacon"
+    namespace = "com.wagon.beacon"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.beacon" // TODO: change to your own domain before first release
+        applicationId = "com.wagon.beacon"
         minSdk = 26
         targetSdk = 35 // bump to the level Google Play currently requires
         versionCode = 1
