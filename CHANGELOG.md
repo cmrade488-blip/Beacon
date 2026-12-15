@@ -16,3 +16,6 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 - **T0.3** ktlint + detekt plugins, `config/detekt/detekt.yml`, CI static-analysis step.
 - `gradle-wrapper.properties` (Gradle 8.10.2) — wrapper scripts/jar still need local generation (T0.1).
 - Placeholder unit test for `testDebugUnitTest`.
+
+### Changed
+- **T0.2** Application ID and namespace renamed from `com.example.beacon` to **`com.wagon.beacon`**. All source and test packages updated.
