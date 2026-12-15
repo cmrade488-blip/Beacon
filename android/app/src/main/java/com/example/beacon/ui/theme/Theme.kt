@@ -5,12 +5,37 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 
-private val Light = lightColorScheme(primary = Color(0xFF0B57D0), error = Color(0xFFB3261E))
-private val Dark = darkColorScheme(primary = Color(0xFFA8C7FA), error = Color(0xFFF2B8B5))
+private val LightColorScheme = lightColorScheme(
+    primary = BeaconBlue,
+    onPrimary = androidx.compose.ui.graphics.Color.White,
+    primaryContainer = BeaconBlueLight,
+    error = BeaconError,
+    onError = androidx.compose.ui.graphics.Color.White,
+    errorContainer = BeaconErrorLight,
+    surface = BeaconSurface,
+    onSurface = BeaconOnSurface,
+)
+
+private val DarkColorScheme = darkColorScheme(
+    primary = BeaconBlueLight,
+    onPrimary = BeaconBlueDark,
+    primaryContainer = BeaconBlueDark,
+    error = BeaconErrorLight,
+    onError = BeaconErrorDark,
+    errorContainer = BeaconErrorDark,
+    surface = BeaconSurfaceDark,
+    onSurface = BeaconOnSurfaceDark,
+)
 
 @Composable
-fun BeaconTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (darkTheme) Dark else Light, content = content)
+fun BeaconTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    MaterialTheme(
+        colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
+        typography = BeaconTypography,
+        content = content,
+    )
 }
