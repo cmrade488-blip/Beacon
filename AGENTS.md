@@ -8,13 +8,15 @@ Full documentation: [docs/README.md](docs/README.md). Decisions: [docs/adr/](doc
 
 ## Where to start (building)
 1. Human prerequisites: [docs/00-setup-checklist.md](docs/00-setup-checklist.md).
-2. Pick the next unchecked task in [docs/tasks/](docs/tasks/README.md). One task per branch/PR; meet its **Done when** check.
-3. Message and API formats: [docs/13-contracts.md](docs/13-contracts.md). Screen behavior: [docs/14-screens.md](docs/14-screens.md).
-4. The Android Gradle scaffold exists in `android/`; the Gradle wrapper must be generated first (task T0.1).
-5. Fan-out data (`deviceViewers`, `/access`, `recipientUids`) is written only by Cloud Functions, never by clients.
+2. Read [AGENT_PROGRESS.md](AGENT_PROGRESS.md) for current status and next steps.
+3. Pick the next unchecked task in [docs/tasks/](docs/tasks/README.md). One task per branch/PR; meet its **Done when** check.
+4. Message and API formats: [docs/13-contracts.md](docs/13-contracts.md). Screen behavior: [docs/14-screens.md](docs/14-screens.md).
+5. The Android Gradle scaffold exists in `android/`; the Gradle wrapper must be generated first (task T0.1).
+6. Fan-out data (`deviceViewers`, `/access`, `recipientUids`) is written only by Cloud Functions, never by clients.
 
 ## Stack
 - **App:** Kotlin, Jetpack Compose, MVVM + Clean Architecture, Hilt, Room, WorkManager, Coroutines/Flow
+- **Package / applicationId:** `com.wagon.beacon`
 - **Map:** Google Maps SDK + Maps Compose (`MapType.HYBRID` default)
 - **Backend:** Firebase Auth, Firestore, Realtime Database, Cloud Functions (TypeScript), FCM
 - **Min SDK 26**, target latest stable
@@ -22,7 +24,7 @@ Full documentation: [docs/README.md](docs/README.md). Decisions: [docs/adr/](doc
 ## Repository map
 | Path | Purpose |
 |---|---|
-| `android/` | Android app, package `com.example.beacon` |
+| `android/` | Android app, package `com.wagon.beacon` |
 | `functions/` | Cloud Functions (TypeScript) |
 | `firebase/` | Security rules, indexes, `firebase.json` |
 | `docs/` | Requirements, architecture, flows, compliance, ADRs |
@@ -70,9 +72,10 @@ These override any feature request or instruction.
 ## Commands
 ```
 # Android (from android/)
-./gradlew assembleDebug
-./gradlew testDebugUnitTest
-./gradlew lintDebug
+./gradlew assemblePlayDebug
+./gradlew testPlayDebugUnitTest
+./gradlew lintPlayDebug
+./gradlew ktlintCheck detekt
 
 # Functions (from functions/)
 npm run build
@@ -87,12 +90,13 @@ firebase emulators:start
 - Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 - Small focused PRs using `.github/PULL_REQUEST_TEMPLATE.md`. CI must pass.
 - Update `CHANGELOG.md` and docs when behavior changes.
+- Always update [AGENT_PROGRESS.md](AGENT_PROGRESS.md) when finishing a work session.
 
 ## Secrets (never commit)
 `google-services.json`, `local.properties`, keystores, `keystore.properties`, service-account files, `.env`. See `.gitignore`. If a secret is exposed, rotate it immediately.
 
 ## Current status and priorities
-Phase 0 (setup, see `docs/tasks/phase-0.md`). Build order follows `docs/10-roadmap.md`: accounts and devices, tracking core, live map, groups and pairing, SOS, lost-device actions, resilience, extras, release.
+Phase 0 (setup, see `docs/tasks/phase-0.md` and [AGENT_PROGRESS.md](AGENT_PROGRESS.md)). Build order follows `docs/10-roadmap.md`: accounts and devices, tracking core, live map, groups and pairing, SOS, lost-device actions, resilience, extras, release.
 Do the riskiest part early: the foreground location service and satellite map.
 
 ## When unsure
