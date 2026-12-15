@@ -3,7 +3,7 @@
 **Purpose:** Continuity file for AI agents (and humans) working on Beacon.
 Read this first, then [AGENTS.md](AGENTS.md), then the relevant phase task file.
 
-**Last updated:** 2026-12-15  
+**Last updated:** 2026-12-15 (session 2)  
 **Updated by:** Agent session (Grok)  
 **Current phase:** Phase 0 — Setup  
 **Branch convention:** `feature/T<phase>.<n>-short-name`
@@ -14,83 +14,73 @@ Read this first, then [AGENTS.md](AGENTS.md), then the relevant phase task file.
 
 | Task | Status | Notes |
 |------|--------|-------|
-| T0.1 Gradle wrapper + first build | **Blocked** | Needs local `gradle wrapper --gradle-version 8.10.2` (binary jar). Properties file can be added; jar must be generated on a machine with Gradle. |
+| T0.1 Gradle wrapper + first build | **Blocked (local)** | `gradle-wrapper.properties` committed (8.10.2). Still need `gradlew`, `gradlew.bat`, and `gradle-wrapper.jar` from local `gradle wrapper`. CI waits for `android/gradlew`. |
 | T0.2 Application ID rename | **Blocked (human)** | Owner must choose package (see docs/00-setup-checklist.md). Still `com.example.beacon`. |
-| T0.3 Static analysis (ktlint + detekt) | **Not started** | Add configs + CI steps after T0.1. |
+| T0.3 Static analysis (ktlint + detekt) | **Done (code)** | Plugins in version catalog + root `build.gradle.kts`, `config/detekt/detekt.yml`, CI step. Verify with `./gradlew ktlintCheck detekt` after T0.1. |
 | T0.4 Firebase wiring | **Blocked (human)** | Needs `google-services.json` + `local.properties` MAPS_API_KEY. |
-| T0.5 Functions project | **Done** | TypeScript Node 20 scaffold: package.json, tsconfig, ESLint, Prettier, Jest, empty `src/index.ts`. |
-| T0.6 Rules tests green | **Not started** | `firebase/test` exists; run and fix if needed after emulators available. |
-| T0.7 Navigation shell + theme | **Done** | Bottom nav (Map, Devices, Groups, Settings), placeholder screens, expanded theme (Color/Type/Theme). |
+| T0.5 Functions project | **Done** | TypeScript Node 20 scaffold. CI uses `npm install` until lockfile is committed. |
+| T0.6 Rules tests green | **Not started** | Tests exist under `firebase/test`. Need emulators + local run to confirm green. |
+| T0.7 Navigation shell + theme | **Done** | Bottom nav + placeholders + theme + `BeaconNavHostTest` (androidTest). Instrumented test needs device/emulator after T0.1. |
 
 ---
 
-## What was implemented this session
+## What was implemented (all sessions)
 
-### 1. AGENT_PROGRESS.md (this file)
-Handoff document so the next agent knows exactly where work stopped.
+### Session 1
+- `AGENT_PROGRESS.md` created
+- **T0.7** NavHost, Routes, Map/Devices/Groups/Settings placeholders, SOS FAB, Color/Type/Theme
+- **T0.5** Functions TypeScript scaffold
 
-### 2. T0.7 — Navigation shell and theme
-**Files added/updated:**
-- `android/app/src/main/java/com/example/beacon/ui/navigation/Routes.kt`
-- `android/app/src/main/java/com/example/beacon/ui/navigation/BeaconNavHost.kt`
-- `android/app/src/main/java/com/example/beacon/ui/map/MapScreen.kt` (placeholder S3)
-- `android/app/src/main/java/com/example/beacon/ui/devices/DevicesScreen.kt` (placeholder S7)
-- `android/app/src/main/java/com/example/beacon/ui/groups/GroupsScreen.kt` (placeholder S8)
-- `android/app/src/main/java/com/example/beacon/ui/settings/SettingsScreen.kt` (placeholder S11)
-- `android/app/src/main/java/com/example/beacon/ui/theme/Color.kt`
-- `android/app/src/main/java/com/example/beacon/ui/theme/Type.kt`
-- `android/app/src/main/java/com/example/beacon/ui/theme/Theme.kt` (updated)
-- `android/app/src/main/java/com/example/beacon/MainActivity.kt` (uses NavHost)
-- `android/app/src/main/res/values/strings.xml` (nav labels)
+### Session 2 (this update)
+- **T0.1 partial:** `android/gradle/wrapper/gradle-wrapper.properties` (Gradle 8.10.2)
+- **T0.3:** ktlint + detekt plugins, detekt config, CI static-analysis step
+- **T0.7 complete:** `BeaconNavHostTest` Compose UI test
+- Placeholder `ExampleUnitTest`
+- CI: functions job uses `npm install` + `npm run build`
+- Updated `docs/tasks/phase-0.md`, `CHANGELOG.md`
 
-**Behavior:**
-- Bottom bar with 4 destinations matching docs/14-screens.md: Map (S3), Devices (S7), Groups (S8), Settings (S11).
-- Each screen is a simple placeholder with title + short description.
-- Theme uses Material 3 with Beacon primary/error colors and proper typography.
-
-**Done when check (T0.7):** App navigates between placeholders. Compose UI test still pending (add after T0.1 so Gradle can run tests).
-
-### 3. T0.5 — Functions project scaffold
-**Files added:**
-- `functions/package.json`
-- `functions/tsconfig.json`
-- `functions/tsconfig.dev.json`
-- `functions/.eslintrc.js`
-- `functions/.prettierrc`
-- `functions/jest.config.js`
-- `functions/src/index.ts` (empty exports, region placeholder)
-- Updated `functions/README.md`
-
-**Done when check (T0.5):** `npm run build` and `npm test` should pass once `npm install` is run. CI job already gated on `functions/package.json`.
+### Key files added this session
+```
+android/gradle/wrapper/gradle-wrapper.properties
+android/config/detekt/detekt.yml
+android/config/ktlint/editorconfig-snippet.md
+android/app/src/androidTest/java/com/example/beacon/ui/navigation/BeaconNavHostTest.kt
+android/app/src/test/java/com/example/beacon/ExampleUnitTest.kt
+android/build.gradle.kts          (ktlint/detekt subproject config)
+android/gradle/libs.versions.toml (ktlint/detekt plugins)
+.github/workflows/android-ci.yml  (static analysis + functions build)
+```
 
 ---
 
 ## What to do next (recommended order)
 
-### Immediate (human or agent with local machine)
-1. **T0.1** — On a machine with Gradle:
+### Blocked on human / local machine
+1. **T0.1** — Generate full Gradle wrapper:
    ```bash
    cd android
    gradle wrapper --gradle-version 8.10.2
-   ./gradlew assembleDebug testDebugUnitTest lintDebug
+   # or open in Android Studio and let it generate the wrapper
+   ./gradlew assemblePlayDebug testPlayDebugUnitTest lintPlayDebug ktlintCheck detekt
    ```
-   Commit `gradlew`, `gradlew.bat`, `gradle/wrapper/`.
+   Commit: `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar` (+ properties already present).
 
-2. **T0.2** — Owner chooses application ID (e.g. `com.yourdomain.beacon`), then rename package/namespace/source folders and remove all `com.example`.
+2. **T0.2** — Choose application ID (e.g. `com.yourname.beacon`), rename package/namespace/source folders, remove all `com.example`.
 
-3. **T0.4** — Place `android/app/google-services.json` and set `MAPS_API_KEY` in `android/local.properties`.
+3. **T0.4** — Add `android/app/google-services.json` and `MAPS_API_KEY` in `android/local.properties` (never commit these).
 
-### Next agent tasks (after T0.1)
-4. **T0.3** — Add ktlint + detekt plugins, config files, wire into `./gradlew` and CI.
-5. Add Compose UI test for navigation (closes remaining T0.7 Done-when).
-6. **T0.6** — Run Firebase rules tests; fix until green.
-7. Then move to **Phase 1** (`docs/tasks/phase-1.md`) — accounts and devices.
+4. **Functions lockfile** — `cd functions && npm install` and commit `package-lock.json` so CI can use `npm ci`.
+
+### Next pure agent tasks (after T0.1)
+5. Confirm T0.3 green: `./gradlew ktlintCheck detekt` — fix any findings.
+6. Run instrumented `BeaconNavHostTest` on emulator/device.
+7. **T0.6** — `cd firebase/test && npm install && npm test` (needs Firestore emulator). Fix rules/tests until green; optionally add emulator job to CI.
+8. Then **Phase 1** — `docs/tasks/phase-1.md` (accounts and devices).
 
 ### Do not start yet
 - Location foreground service (Phase 2)
 - Live map / Maps Compose (Phase 3)
 - SOS (Phase 5)
-These depend on accounts, devices, and tracking core.
 
 ---
 
